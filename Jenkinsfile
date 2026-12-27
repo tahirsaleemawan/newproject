@@ -1,3 +1,4 @@
+[200~
 pipeline {
     agent any
 
@@ -10,7 +11,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code downloaded from GitHub'
+                echo 'Latest source code checked out from GitHub'
+                sh 'git log -1 --oneline'
             }
         }
 
@@ -29,6 +31,7 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 sh 'kubectl apply -f deployment.yaml'
+                sh 'kubectl rollout restart deployment/tahir-website'
             }
         }
 
